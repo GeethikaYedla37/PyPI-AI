@@ -47,3 +47,25 @@ def test_scan_venv_cli_command(tmp_path) -> None:
     assert result.exit_code == 0
     assert "samplepkg" in result.output
     assert "PY002_SUBPROCESS" in result.output
+
+
+def test_scan_installed_cli_writes_reports(tmp_path) -> None:
+    venv, _ = make_fake_venv(tmp_path)
+    output_base = tmp_path / "reports" / "installed_scan"
+
+    result = runner.invoke(
+        app,
+        [
+            "scan-installed",
+            "--python",
+            str(venv / "bin" / "python"),
+            "--format",
+            "json",
+            "--output",
+            str(output_base),
+        ],
+    )
+
+    assert result.exit_code == 0
+    assert output_base.with_suffix(".json").exists()
+    assert "samplepkg" in output_base.with_suffix(".json").read_text(encoding="utf-8")

@@ -285,12 +285,15 @@ def scan_installed_command(
     report_format: Annotated[
         str, typer.Option("--format", help="Output format: json, html, pdf, all.")
     ] = "json",
+    output: Annotated[
+        Path | None, typer.Option("--output", help="Output report base path.")
+    ] = None,
 ) -> None:
     """Scan installed packages by deriving the virtualenv from a Python executable path."""
     _parse_report_formats(report_format)
     venv_root = python.parent.parent
     result = scan_virtualenv(venv_root)
-    _emit_or_write_report(result, report_format, None, show_citations=False)
+    _emit_or_write_report(result, report_format, output, show_citations=False)
 
 
 @app.command()

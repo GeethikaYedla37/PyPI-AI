@@ -24,8 +24,10 @@ def main() -> int:
         print("  4. Scan benign safe package")
         print("  5. Scan obfuscated safe package")
         print("  6. Scan custom folder / wheel / tar.gz")
-        print("  7. Verified install dry-run")
-        print("  8. Show CLI help")
+        print("  7. Scan installed packages in a virtual environment")
+        print("  8. Scan installed packages using a Python executable")
+        print("  9. Verified install dry-run")
+        print("  10. Show CLI help")
         print("  q. Quit")
         print()
         choice = input("pypi-ai@guardian:~$ ").strip().lower()
@@ -75,9 +77,37 @@ def handle_choice(choice: str) -> None:
         if target:
             run_cli(["--no-color", "scan", target, "--review-mode", "--show-evidence"])
     elif choice == "7":
+        venv_path = input("Virtual environment path [.venv]: ").strip().strip('"') or ".venv"
+        output = input("Report name [terminal_reports\\venv_scan]: ").strip().strip('"')
+        output = output or "terminal_reports\\venv_scan"
+        run_cli(
+            ["--no-color", "scan-venv", venv_path, "--format", "all", "--output", output],
+            utf8=True,
+        )
+    elif choice == "8":
+        python_path = (
+            input("Python executable path [.venv\\Scripts\\python.exe]: ").strip().strip('"')
+            or ".venv\\Scripts\\python.exe"
+        )
+        output = input("Report name [terminal_reports\\installed_scan]: ").strip().strip('"')
+        output = output or "terminal_reports\\installed_scan"
+        run_cli(
+            [
+                "--no-color",
+                "scan-installed",
+                "--python",
+                python_path,
+                "--format",
+                "all",
+                "--output",
+                output,
+            ],
+            utf8=True,
+        )
+    elif choice == "9":
         package = input("Package name [requests]: ").strip() or "requests"
         run_cli(["--no-color", "install", package, "--venv", ".demo-venv", "--dry-run"], utf8=True)
-    elif choice == "8":
+    elif choice == "10":
         run_cli(["--help"], utf8=True)
     else:
         print("Unknown option.")

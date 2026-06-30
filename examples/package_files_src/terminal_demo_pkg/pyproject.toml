@@ -1,0 +1,5 @@
+[project]
+name = "terminal-demo-package"
+version = "0.1.0"
+description = "Safe package file fixture for testing PyPI-AI from the terminal."
+dependencies = []
